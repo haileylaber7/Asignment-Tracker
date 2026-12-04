@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple student assignment tracker for deadlines and homework.">
+  <title>My Assignment Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <div class="header-icon" aria-hidden="true">✿</div>
+      <div>
+        <p class="eyebrow">STUDENT PLANNER</p>
+        <h1>My Assignment Tracker</h1>
+        <p class="subtitle">A little less stress, one assignment at a time.</p>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Assignment summary">
+      <div class="stat">
+        <span id="total-count" class="stat-number">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat">
+        <span id="upcoming-count" class="stat-number">0</span>
+        <span class="stat-label">To do</span>
+      </div>
+      <div class="stat">
+        <span id="completed-count" class="stat-number">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="add-heading">
+      <div class="section-title">
+        <h2 id="add-heading">Add an assignment</h2>
+        <span aria-hidden="true">✎</span>
+      </div>
+
+      <form id="assignment-form">
+        <div class="field">
+          <label for="assignment-name">Assignment name</label>
+          <input
+            id="assignment-name"
+            type="text"
+            placeholder="e.g. JavaScript Project 4"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="assignment-class">Class</label>
+            <select id="assignment-class" required>
+              <option value="" disabled selected>Choose a class</option>
+              <option value="CS 111">CS 111</option>
+              <option value="English">English</option>
+              <option value="Journalism">Journalism</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="assignment-date">Due date</label>
+            <input id="assignment-date" type="date" required>
+          </div>
+        </div>
+
+        <button class="primary-button" type="submit">
+          + Add Assignment
+        </button>
+
+        <p id="form-message" class="form-message"
+           role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel assignments-panel"
+             aria-labelledby="assignments-heading">
+      <div class="section-title">
+        <h2 id="assignments-heading">My assignments</h2>
+        <span aria-hidden="true">♡</span>
+      </div>
+
+      <div class="filters" role="group"
+           aria-label="Filter assignments">
+        <button type="button" class="filter-button active"
+                data-filter="all" aria-pressed="true">
+          All
+        </button>
+
+        <button type="button" class="filter-button"
+                data-filter="upcoming" aria-pressed="false">
+          Upcoming
+        </button>
+
+        <button type="button" class="filter-button"
+                data-filter="completed" aria-pressed="false">
+          Completed
+        </button>
+      </div>
+
+      <ul id="assignment-list" class="assignment-list"
+          aria-live="polite"></ul>
+
+      <p id="empty-message" class="empty-message">
+        No assignments yet! Add one above to get started. ✨
+      </p>
+    </section>
+
+    <footer>
+      Made for CS 111 · Keep going, you've got this! ♡
+    </footer>
+  </main>
+</body>
+</html>
